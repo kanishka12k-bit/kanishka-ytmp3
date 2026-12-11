@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube to MP3 Converter | Free Audio Downloader – Kanishka Web Studio</title>
+  <meta name="description" content="Paste a YouTube link and download the audio as MP3. Fast, free and mobile friendly. Built by Kanishka Web Studio, Sri Lanka.">
+  <meta name="author" content="H.M. Kanishka Dilum Bandara">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#040a1f">
+  <meta name="geo.region" content="LK">
+  <meta name="geo.placename" content="Bandarawela">
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn previews) -->
+  <meta property="og:site_name" content="Kanishka Web Studio">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  
+  
+  
+  <meta property="og:image" content="https://kanishkawebstudio.pages.dev/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kanishka Web Studio - web design and development in Bandarawela, Sri Lanka">
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image">
+  
+  
+  <meta name="twitter:image" content="https://kanishkawebstudio.pages.dev/assets/img/og-image.jpg">
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/ytmp3.css">
+</head>
+
+<body>
+
+  <!-- LOADING SCREEN: music -->
+  <div id="preloader">
+    <svg class="pl-scene" viewBox="0 60 440 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="plColor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563eb" /><stop offset="1" stop-color="#22d3ee" /></linearGradient>
+      </defs>
+      <g transform="translate(5 72) scale(1.35)">
+      <!-- video card -->
+      <g class="pl-pop" style="--d:0s">
+        <rect x="18" y="26" width="96" height="66" rx="13" fill="#0a1540" stroke="url(#plColor)" stroke-width="2" />
+        <polygon points="56,42 56,70 82,56" fill="url(#plColor)" />
+        <rect x="30" y="79" width="72" height="4" rx="2" fill="#14235a" />
+        <rect class="pl-grow" style="--d:.5s" x="30" y="79" width="72" height="4" rx="2" fill="#22d3ee" />
+      </g>
+      <!-- data flowing -->
+      <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline class="pl-flow" style="--d:0s" points="132,49 140,59 132,69" />
+        <polyline class="pl-flow" style="--d:.25s" points="150,49 158,59 150,69" />
+        <polyline class="pl-flow" style="--d:.5s" points="168,49 176,59 168,69" />
+      </g>
+      <!-- mp3 card -->
+      <circle class="pl-pulse" cx="252" cy="59" r="50" fill="none" stroke="#22d3ee" stroke-width="1.5" />
+      <g class="pl-pop" style="--d:.6s">
+        <rect x="204" y="26" width="96" height="66" rx="13" fill="url(#plColor)" />
+        <path d="M222 74 V50 L240 45 V69" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="219" cy="75" r="4.5" fill="#fff" /><circle cx="237" cy="70" r="4.5" fill="#fff" />
+        <text x="256" y="52" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#fff">MP3</text>
+        <g class="pl-eq" fill="#fff">
+          <rect x="256" y="58" width="5" height="22" rx="2" /><rect x="265" y="58" width="5" height="22" rx="2" />
+          <rect x="274" y="58" width="5" height="22" rx="2" /><rect x="283" y="58" width="5" height="22" rx="2" />
+        </g>
+      </g>
+      <g fill="#7ee7ff">
+        <text class="pl-note" style="--d:.9s;--x:-10px" x="212" y="24" font-size="16">♪</text>
+        <text class="pl-note" style="--d:1.9s;--x:12px" x="284" y="24" font-size="18">♫</text>
+        <path class="pl-star" style="--d:0s" d="M24 8 Q25.4 11.6 29 13 Q25.4 14.4 24 18 Q22.6 14.4 19 13 Q22.6 11.6 24 8Z" />
+        <path class="pl-star" style="--d:.8s" d="M150 112 Q151.4 115.6 155 117 Q151.4 118.4 150 122 Q148.6 118.4 145 117 Q148.6 115.6 150 112Z" />
+      </g>
+    
+      </g>
+    </svg>
+    <div class="loader-title" aria-label="Kanishka YouTube to MP3">
+      <b class="word"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">i</span><span style="--i:4">s</span><span style="--i:5">h</span><span style="--i:6">k</span><span style="--i:7">a</span></b><b class="word"><span class="c" style="--i:8">Y</span><span class="c" style="--i:9">o</span><span class="c" style="--i:10">u</span><span class="c" style="--i:11">T</span><span class="c" style="--i:12">u</span><span class="c" style="--i:13">b</span><span class="c" style="--i:14">e</span></b><b class="word"><span class="c" style="--i:15">M</span><span class="c" style="--i:16">P</span><span class="c" style="--i:17">3</span></b>
+    </div>
+    <div class="loader-tag">Paste · Convert · Download</div>
+    <div class="loader-line"><div></div></div>
+    <div class="loader-status"><span id="loaderText">Tuning the speakers…</span> <b id="loaderPercent">0%</b></div>
+  </div>
+  <noscript><style>#preloader{display:none}.js .reveal{opacity:1}</style></noscript>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav class="navbar site-nav" id="mainNav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#top">
+        <img class="nav-logo" src="./assets/img/logo.svg" alt="Kanishka Web Studio logo">
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">Kanishka</span>
+          <span class="nav-brand-tag">Web Studio · Sri Lanka</span>
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav nav-links d-none d-xl-flex">
+        <li class="nav-item"><a class="nav-link active" href="#top">Converter</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <div class="nav-social d-none d-xl-flex">
+          <a href="https://www.facebook.com/share/1WvbgZ56et/" target="_blank" rel="noopener" aria-label="Facebook" data-name="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://maps.app.goo.gl/nC6Xv1hQBPm5MYX67" target="_blank" rel="noopener" aria-label="Google Maps" data-name="Google Maps"><i class="bi bi-geo-alt-fill"></i></a>
+          <a href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio...%20%F0%9F%92%BB%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp" data-name="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+        <a class="btn-main nav-cta d-none d-sm-inline-flex" href="https://kanishkawebstudio.pages.dev/contact.html#contact-form" target="_blank" rel="noopener"><i class="bi bi-send"></i> Hire Me</a>
+        <!-- Hamburger: opens the side menu (Bootstrap offcanvas) -->
+        <button class="menu-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sideNav" aria-controls="sideNav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ MOBILE SIDE MENU ═══════════════════ -->
+  <div class="offcanvas offcanvas-start side-nav" tabindex="-1" id="sideNav" aria-label="Menu">
+    <div class="side-header">
+      <span class="side-brand">Kanishka<em>Web Studio</em></span>
+      <button class="side-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <nav class="side-links">
+      <a href="#top" class="side-link active" style="--i:1" data-bs-dismiss="offcanvas"><span class="link-num">01</span>Converter<i class="bi bi-arrow-right-short"></i></a>
+      <a href="#how" class="side-link" style="--i:2" data-bs-dismiss="offcanvas"><span class="link-num">02</span>How it works<i class="bi bi-arrow-right-short"></i></a>
+      <a href="#faq" class="side-link" style="--i:3" data-bs-dismiss="offcanvas"><span class="link-num">03</span>FAQ<i class="bi bi-arrow-right-short"></i></a>
+      <a href="#contact" class="side-link" style="--i:4" data-bs-dismiss="offcanvas"><span class="link-num">04</span>Contact<i class="bi bi-arrow-right-short"></i></a>
+    </nav>
+    <div class="side-booking">
+      <a class="btn-main w-100" href="https://kanishkawebstudio.pages.dev/contact.html#contact-form" target="_blank" rel="noopener"><i class="bi bi-send"></i> Start Your Project</a>
+    </div>
+    <div class="side-footer">
+      <div class="side-social">
+        <a href="https://www.facebook.com/share/1WvbgZ56et/" target="_blank" rel="noopener" aria-label="Facebook" data-name="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/kanishka_12k?igsh=OWRqY3o5eXh1NWs0" target="_blank" rel="noopener" aria-label="Instagram" data-name="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio...%20%F0%9F%92%BB%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp" data-name="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        <a href="https://t.me/kanishka_12k" target="_blank" rel="noopener" aria-label="Telegram" data-name="Telegram"><i class="bi bi-telegram"></i></a>
+        <a href="https://maps.app.goo.gl/nC6Xv1hQBPm5MYX67" target="_blank" rel="noopener" aria-label="Google Maps" data-name="Google Maps"><i class="bi bi-geo-alt-fill"></i></a>
+      </div>
+      <p>&copy; <span class="year">2026</span> Kanishka Web Studio</p>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════ CONVERTER HERO ═══════════════════ -->
+  <section class="yt-hero" id="top">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="hero-badge hero-in" style="--d:.1s"><i class="bi bi-music-note-beamed"></i> Free YouTube to MP3</div>
+      <h1 class="hero-title hero-in" style="--d:.25s">Turn any YouTube video into <span class="accent">MP3 audio</span></h1>
+      <p class="yt-sub hero-in" style="--d:.4s">Paste the video link, press Convert, and download the audio. No sign-up, works on phone and desktop.</p>
+
+      <div class="yt-box hero-in" style="--d:.55s">
+        <form id="f" class="yt-row" autocomplete="off">
+          <input id="url" type="text" inputmode="url" placeholder="Paste YouTube link here… (https://youtu.be/…)" aria-label="YouTube link" required>
+          <button class="btn-main" id="go" type="submit"><span class="yt-spin"></span><span id="goTxt">Convert</span></button>
+        </form>
+        <div class="yt-opts">
+          Quality
+          <label><input type="radio" name="br" value="128" checked><span>128 kbps</span></label>
+          <label><input type="radio" name="br" value="192"><span>192 kbps</span></label>
+          <label><input type="radio" name="br" value="320"><span>320 kbps</span></label>
+        </div>
+        <div class="yt-msg" id="msg" role="status"></div>
+        <div class="yt-result" id="res">
+          <img id="thumb" alt="">
+          <div class="yt-info">
+            <h3 id="title"></h3>
+            <p id="meta"></p>
+            <a class="btn-main" id="dl" href="#"><i class="bi bi-download"></i> Download MP3</a>
+          </div>
+        </div>
+      </div>
+      <p class="yt-note hero-in" style="--d:.7s">For personal use with content you own or have permission to download. Not affiliated with YouTube.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="how">
+    <div class="container">
+      <div class="section-head reveal text-center">
+        <span class="pill">How It Works</span>
+        <h2 class="section-title">Three Simple <span class="accent">Steps</span></h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal delay-0"><div class="step"><div class="step-icon"><i class="bi bi-link-45deg"></i></div><span>Step 01</span><h3>Copy the link</h3><p>Open the video on YouTube and copy its URL (Share → Copy link).</p></div></div>
+        <div class="col-md-4 reveal delay-100"><div class="step"><div class="step-icon"><i class="bi bi-arrow-repeat"></i></div><span>Step 02</span><h3>Paste &amp; convert</h3><p>Paste it above, pick the quality and press Convert.</p></div></div>
+        <div class="col-md-4 reveal delay-200"><div class="step"><div class="step-icon"><i class="bi bi-download"></i></div><span>Step 03</span><h3>Download</h3><p>Hit Download MP3 and the audio file is saved to your device.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal-left">
+          <span class="pill">FAQ</span>
+          <h2 class="section-title">Quick <span class="accent">Answers</span></h2>
+          <p class="section-text">Everything you need to know before converting. Still have a question? Message me anytime.</p>
+          <a class="btn-ghost" href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio..." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Ask On WhatsApp</a>
+        </div>
+        <div class="col-lg-7">
+          <div class="accordion faq yt-faq reveal-right" id="faqList">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq0" aria-expanded="true"><span class="faq-num">01</span><span class="faq-q">Which YouTube links are supported?</span></button></h3>
+              <div id="faq0" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+                <div class="accordion-body">youtube.com/watch, youtu.be, YouTube Shorts and YouTube Music links. Only a single video is converted, not a whole playlist.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false"><span class="faq-num">02</span><span class="faq-q">Is there a length limit?</span></button></h3>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                <div class="accordion-body">Videos longer than 60 minutes and live streams are not supported.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false"><span class="faq-num">03</span><span class="faq-q">Which quality should I choose?</span></button></h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                <div class="accordion-body">128 kbps is small and fine for most videos. 192 kbps is balanced, and 320 kbps gives the best sound for music.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false"><span class="faq-num">04</span><span class="faq-q">Can I download any video?</span></button></h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                <div class="accordion-body">Please only download content that you own, that is licensed for reuse, or that you have permission to use. You are responsible for how you use the files.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ CTA BAND ═══════════════════ -->
+  <!-- ═══════════════════ CTA BAND ═══════════════════ -->
+  <section class="cta-band" id="contact">
+    <div class="container">
+      <div class="cta-box reveal-zoom">
+        <div>
+          <h2>Have an idea? Let's build it together.</h2>
+          <p>Tell me about your business and I'll help you plan the right website 🚀</p>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn-main" href="https://kanishkawebstudio.pages.dev/contact.html#contact-form"><i class="bi bi-send"></i> Send a Message</a>
+          <a class="btn-ghost" href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio...%20%F0%9F%92%BB%20I%20would%20like%20a%20website." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> WhatsApp Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════ FOOTER (same on every page) ═══════════════════ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4 reveal">
+          <a class="nav-brand" href="https://kanishkawebstudio.pages.dev/" target="_blank" rel="noopener">
+            <img class="nav-logo" src="./assets/img/logo.svg" alt="Kanishka Web Studio logo">
+            <span class="nav-brand-text">
+              <span class="nav-brand-name">Kanishka</span>
+              <span class="nav-brand-tag">Web Studio · Sri Lanka</span>
+            </span>
+          </a>
+          <p class="footer-about">Modern, fast and mobile friendly websites, hand-coded by H.M. Kanishka Dilum Bandara in Bandarawela, Sri Lanka. Serving clients in Bandarawela, Badulla, Ella, Colombo and across Sri Lanka.</p>
+          <div class="nav-social footer-social">
+            <a href="https://www.facebook.com/share/1WvbgZ56et/" target="_blank" rel="noopener" aria-label="Facebook" data-name="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/kanishka_12k?igsh=OWRqY3o5eXh1NWs0" target="_blank" rel="noopener" aria-label="Instagram" data-name="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio...%20%F0%9F%92%BB%20I%20would%20like%20a%20website." target="_blank" rel="noopener" aria-label="WhatsApp" data-name="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="https://t.me/kanishka_12k" target="_blank" rel="noopener" aria-label="Telegram" data-name="Telegram"><i class="bi bi-telegram"></i></a>
+            <a href="https://maps.app.goo.gl/nC6Xv1hQBPm5MYX67" target="_blank" rel="noopener" aria-label="Google Maps" data-name="Google Maps"><i class="bi bi-geo-alt-fill"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 reveal delay-100">
+          <h3>Pages</h3>
+          <ul class="footer-links">
+            <li><a href="https://kanishkawebstudio.pages.dev/"><i class="bi bi-chevron-right"></i>Home</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/about.html"><i class="bi bi-chevron-right"></i>About</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Services</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/portfolio.html"><i class="bi bi-chevron-right"></i>Portfolio</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/contact.html"><i class="bi bi-chevron-right"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3 reveal delay-200">
+          <h3>Services</h3>
+          <ul class="footer-links">
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Photography Websites</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Business Websites</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Tourism &amp; Hotel Sites</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Custom Websites</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>UI / UX Design</a></li>
+            <li><a href="https://kanishkawebstudio.pages.dev/services.html"><i class="bi bi-chevron-right"></i>Care &amp; Maintenance</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 reveal delay-300">
+          <h3>Get in Touch</h3>
+          <ul class="footer-links footer-contact">
+            <li><a href="tel:+94756270025"><i class="bi bi-telephone"></i>+94 75 627 0025</a></li>
+            <li><a href="https://wa.me/94756270025?text=%F0%9F%91%8B%20Hello%21%20Kanishka%20Web%20Studio...%20%F0%9F%92%BB%20I%20would%20like%20a%20website." target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i>Chat on WhatsApp</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kanishka12K12@gmail.com&amp;su=Kanishka%20Web%20Studio%20%F0%9F%92%BB&amp;body=%F0%9F%93%8C%20Hello%21%20Kanishka%20Web%20Studio%20%F0%9F%9A%80" target="_blank" rel="noopener"><i class="bi bi-envelope"></i>kanishka12K12@gmail.com</a></li>
+            <li><a href="https://maps.app.goo.gl/nC6Xv1hQBPm5MYX67" target="_blank" rel="noopener"><i class="bi bi-geo-alt"></i>Bandarawela, Sri Lanka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span class="year">2026</span> Kanishka Web Studio · All Rights Reserved</span>
+        <span>Web Developer · <a href="https://kanishkawebstudio.pages.dev/" target="_blank" rel="noopener" class="dev-link">kanishkawebstudio.pages.dev</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/ytmp3.js"></script>
+</body>
+
+</html>

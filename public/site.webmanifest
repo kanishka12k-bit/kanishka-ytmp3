@@ -1,0 +1,22 @@
+{
+  "name": "Kanishka Web Studio",
+  "short_name": "Kanishka",
+  "description": "Web design and development studio in Bandarawela, Sri Lanka.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#040a1f",
+  "theme_color": "#040a1f",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
